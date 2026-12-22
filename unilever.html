@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en" data-time="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unilever | Sifar Mahfuz</title>
+<meta name="description" content="How Sifar Mahfuz took ideas for the Pepsodent Germicheck relaunch and the Pepsodent Gum Expert launch from first sketch to shelf at Unilever.">
+<meta name="theme-color" content="#69bdf0">
+<script>
+  (function () {
+    var r = document.documentElement; r.classList.add('js');
+    var t = null; try { t = JSON.parse(localStorage.getItem('sw-time-of-day')); } catch (e) { }
+    if (!t) { var h = new Date().getHours(); t = (h >= 19 || h < 6) ? 'night' : 'day'; }
+    r.dataset.time = t;
+    try { if (sessionStorage.getItem('sw-wipe')) r.classList.add('from-wipe'); } catch (e) { }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700&family=Jersey+20&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/unilever.css">
+</head>
+<body class="page-unilever">
+
+<div id="loader" role="status" aria-label="Loading">
+  <div class="loader__in">
+    <canvas id="loaderIsland" width="80" height="96"></canvas>
+    <div class="loader__pct" id="loaderPct">0%</div>
+    <div class="loader__tip" id="loaderTip">Loading the minecart</div>
+  </div>
+</div>
+<div id="tiles" aria-hidden="true"></div>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="Sifar Mahfuz, home"><span class="brand__block"></span><span>Sifar Mahfuz</span></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="achievements.html">Achievements</a>
+    <a href="unilever.html">Unilever</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav__tools">
+    <button class="tool" id="btnTime" type="button" aria-label="Toggle day and night" data-tip="Day. Click for night"><i class="px" data-px="☀️"></i></button>
+    <button class="tool" id="btnSfx" type="button" aria-label="Toggle sound effects" data-tip="Sound effects on"><i class="px" data-px="🔊"></i></button>
+    <button class="tool" id="btnMusic" type="button" aria-label="Toggle calm music" data-tip="Music off"><i class="px" data-px="🎵"></i></button>
+  </div>
+</header>
+<div id="toasts" aria-live="polite"></div>
+<div id="lightbox" role="dialog" aria-label="Photo" aria-hidden="true"><img alt=""><p>Click anywhere or press Esc to close</p></div>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero uhero" id="top">
+  <div class="sky" aria-hidden="true">
+    <div class="sky__grad sky__grad--day"></div>
+    <div class="sky__grad sky__grad--night"></div>
+    <div class="stars stars--a"></div><div class="stars stars--b"></div>
+    <div class="orb" data-par="0.35"><i class="orb__sun"></i><i class="orb__moon"></i></div>
+    <div id="clouds"></div>
+    <div class="hills hills--far d" data-par="0.22"></div><div class="hills hills--far n" data-par="0.22"></div>
+    <div class="hills hills--near d" data-par="0.1"></div><div class="hills hills--near n" data-par="0.1"></div>
+  </div>
+  <div class="ground" aria-hidden="true"></div>
+  <div id="sprouts" aria-hidden="true"></div>
+
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <div class="chip" data-r><i></i>Oral Care, Pepsodent brand team</div>
+      <h1 class="title" id="title" aria-label="Unilever"><span class="w">UNILEVER</span></h1>
+      <p class="hero__text" data-r style="--i:5"><b>One relaunch.</b> <b>One brand new launch.</b> This is how ideas for Pepsodent Germicheck and Pepsodent Gum Expert travelled from a blank page to the shelf.</p>
+      <div class="btn-row" data-r style="--i:7">
+        <a class="btn btn--go" href="#journey"><i class="px" data-px="🛤️"></i>Ride along</a>
+        <a class="btn" href="#films"><i class="px" data-px="🎬"></i>See the films</a>
+      </div>
+    </div>
+    <div class="island" data-r="pop" style="--i:4">
+      <div class="island__float"><canvas id="toothIsland" width="176" height="190" aria-label="A tooth built from blocks, standing on a floating island. Click the purple germs to zap them."></canvas></div>
+      <div class="island__hint" id="toothHint">Germs incoming. Click to zap them!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROLE ================= -->
+<section class="quest uni uni--role" id="role">
+  <div class="layer__bg"></div>
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-r>My role</span>
+      <h2 class="h2" data-r style="--i:1">I worked on how Pepsodent met people.</h2>
+      <p class="lede" data-r style="--i:2">The products came from Unilever. My part was everything around them: the ideas, the plans, the briefs, and the push to get it all out into the world.</p>
+    </div>
+    <div class="duo">
+      <div class="box box--pad story" data-r="left">
+        <h3><i class="px" data-px="💡"></i>What I brought</h3>
+        <ul class="ticks">
+          <li>Content ideas and campaign themes for both launches</li>
+          <li>Influencer campaign ideas</li>
+          <li>Agency briefs, creative direction and feedback</li>
+          <li>Planning and rollout of retail materials across the country</li>
+        </ul>
+      </div>
+      <div class="box box--pad story" data-r="right">
+        <h3><i class="px" data-px="🤝"></i>What our agencies brought</h3>
+        <ul class="ticks">
+          <li>Animation, illustration and film craft</li>
+          <li>Artwork for posters, stickers and hangers</li>
+          <li>3D design and fabrication</li>
+          <li>Patience, every time I asked for one more round</li>
+        </ul>
+      </div>
+    </div>
+    <div class="nums nums--4" data-stagger>
+      <div class="box num" data-r><b data-count="2">2</b><span>Product launches</span></div>
+      <div class="box num" data-r><b data-count="173">173</b><span>Distribution hubs</span></div>
+      <div class="box num" data-r><b data-count="5">5</b><span>Films on this page</span></div>
+      <div class="box num" data-r><b data-count="1">1</b><span>Giant glowing tube</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="dissolve" data-from="#33304a" data-to="#141a33" aria-hidden="true"><canvas></canvas></div>
+
+<!-- ================= JOURNEY (pinned) ================= -->
+<section class="journey" id="journey">
+  <div class="journey__pin">
+    <div class="wrap">
+      <div class="journey__head">
+        <span class="kicker">Idea to shelf</span>
+        <h2 class="h2">Every idea took this ride</h2>
+      </div>
+      <div class="box scene journey__scene"><canvas id="ride" width="320" height="120" aria-label="A pixel minecart carrying an idea past five stops: idea, plan, brief, craft and shelf"></canvas></div>
+      <div class="hotbar" id="hotbar" role="group" aria-label="Stops on the ride">
+        <button type="button" class="slot on"><i class="px" data-px="💡" data-px-size="20"></i><span>Idea</span></button>
+        <button type="button" class="slot"><i class="px" data-px="🗺️" data-px-size="20"></i><span>Plan</span></button>
+        <button type="button" class="slot"><i class="px" data-px="📜" data-px-size="20"></i><span>Brief</span></button>
+        <button type="button" class="slot"><i class="px" data-px="🔨" data-px-size="20"></i><span>Craft</span></button>
+        <button type="button" class="slot"><i class="px" data-px="🛒" data-px-size="20"></i><span>Shelf</span></button>
+      </div>
+      <div class="stops" id="stops">
+        <p class="on"><b>Start with something people already feel.</b> Festival sweets. A Halloween scare. A game everyone played in the back of a notebook.</p>
+        <p><b>Decide what it has to do.</b> Who is it for, where will they meet it, and what is the one thing they should remember?</p>
+        <p><b>Write it so someone else can build it.</b> The idea, the claim, the brand rules, and even which panels should light up.</p>
+        <p><b>Shape it with the agencies.</b> They draw, animate and build. I review, refine and ask for one more round.</p>
+        <p><b>Send it out.</b> Films into feeds, posters and hangers into shops, through 173 distribution hubs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dissolve" data-from="#141a33" data-to="#0b3fae" aria-hidden="true"><canvas></canvas></div>
+
+<!-- ================= CHAPTER 1: GERMICHECK ================= -->
+<section class="chap chap--germi" id="germicheck" data-orbit="Ca,Ca" aria-label="Chapter one: Pepsodent Germicheck relaunch">
+  <div class="chap__pin">
+    <div class="chap__word" aria-hidden="true">DOUBLE CALCIUM</div>
+    <img decoding="async" class="chap__tube" src="assets/uni/tube-germi.webp" style="aspect-ratio:263/950" alt="Pepsodent Germicheck+ Double Calcium tube">
+    <div class="wrap chap__copy">
+      <div class="chap__a"><span class="kicker">Chapter one</span><h2 class="h2">The relaunch</h2><p>Pepsodent Germicheck</p></div>
+      <div class="chap__b"><p class="bn" lang="bn">ডাবল ক্যালসিয়াম<br>দাঁতে পোকা থেকে সুরক্ষা ম্যাক্সিমাম</p><p>A name every home knows, with a new look and one new thing to say: Double Calcium, for unbeatable cavity protection.*</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quest uni uni--films" id="films">
+  <div class="layer__bg"></div>
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-r>The films</span>
+      <h2 class="h2" data-r style="--i:1">Five ideas, five recipes</h2>
+      <p class="lede" data-r style="--i:2">One message, told five ways. Every film started as a simple mix of things that do not normally go together.</p>
+    </div>
+
+    <article class="film" data-av="av-puja" data-label="Puja campaign film">
+      <div class="film__screen" data-r="left"></div>
+      <div class="film__text" data-r="right">
+        <span class="film__no">Puja campaign</span>
+        <h3>The festival in the mirror</h3>
+        <p class="film__idea">A festival without sweets is no festival. So the film never says no. It joins the party, then brushes after.</p>
+        <p>Two kids are brushing when the bathroom mirror opens onto a Puja fair. Batasha, sondesh, luchi, payesh: they eat their way through all of it, promise to brush, and land back home with Double Calcium waiting by the sink.</p>
+        <div class="recipe" data-recipe="brush:Brush time|mirror:Magic mirror|🍬:Puja sweets|🎉:A festival film"></div>
+      </div>
+    </article>
+
+    <article class="film film--flip" data-av="av-halloween" data-label="Halloween film">
+      <div class="film__screen" data-r="right"></div>
+      <div class="film__text" data-r="left">
+        <span class="film__no">Halloween</span>
+        <h3>The ghost in the tube</h3>
+        <p class="film__idea">What is a germ afraid of? On Halloween, toothpaste gets to be the ghost.</p>
+        <p>A cavity monster corners a nervous little tooth. Then the tube wakes up, the paste rises as a friendly ghost, and the monster is the one running.</p>
+        <div class="recipe" data-recipe="🦠:Cavity monster|👻:Halloween|🦷:Nervous tooth|😱:A scared germ"></div>
+      </div>
+    </article>
+
+    <article class="film" data-av="av-tictactoe" data-label="Tic tac toe film">
+      <div class="film__screen" data-r="left"></div>
+      <div class="film__text" data-r="right">
+        <span class="film__no">Seven second social film</span>
+        <h3>Sweets play. Pepsodent wins.</h3>
+        <p class="film__idea">Everyone already knows the rules, so there is nothing to explain.</p>
+        <p>Laddoo, chocolate and doughnuts on one side. Pepsodent on the other. Three in a row and the message is done. Go on, play it yourself:</p>
+        <div class="ttt" id="ttt"><div class="ttt__grid" role="group" aria-label="Tic tac toe against the sweets"></div><p class="ttt__say" aria-live="polite">Your move. You are Pepsodent.</p></div>
+      </div>
+    </article>
+
+    <article class="film film--flip" data-av="av-scientific" data-label="Formula film">
+      <div class="film__screen" data-r="right"></div>
+      <div class="film__text" data-r="left">
+        <span class="film__no">Product story</span>
+        <h3>Double Calcium, fluoride and everything nice</h3>
+        <p class="film__idea">Ingredient stories can be dull. A mad scientist with a cartoon recipe is not.</p>
+        <p>A cheerful professor pours in the good stuff one beaker at a time, until a shiny tooth and the new tube come out of the mix.</p>
+        <div class="recipe" data-recipe="🥛:Double Calcium|🧪:Fluoride|✨:Everything nice|🦷:Cavity protection"></div>
+      </div>
+    </article>
+
+    <article class="film" data-av="av-hand" data-label="New pack film">
+      <div class="film__screen" data-r="left"></div>
+      <div class="film__text" data-r="right">
+        <span class="film__no">New pack reveal</span>
+        <h3>Out of the blue</h3>
+        <p class="film__idea">A new pack deserves an entrance.</p>
+        <p>The tube drops out of a clear sky into an open hand, and the comments section starts talking about it. The reveal and the reaction, together in one frame.</p>
+        <div class="recipe" data-recipe="☁️:Clear sky|🖐️:Open hand|💬:Comments|🎁:A pack reveal"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="quest uni uni--posm" id="posm">
+  <div class="layer__bg"></div>
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-r>In the shops</span>
+      <h2 class="h2" data-r style="--i:1">One smile, hung everywhere</h2>
+      <p class="lede" data-r style="--i:2">A poster, a sticker and two hangers. The same smile, the same three lines and the same blue, so the relaunch reads as one idea from across the street.</p>
+    </div>
+    <div class="rail" id="rail" data-r>
+      <button type="button" class="hang" style="--hw:23%"><img decoding="async" src="assets/uni/hanger-l.webp" style="aspect-ratio:877/1435" alt="Germicheck hanger that holds five large packs" loading="lazy"><span>Hanger, large packs</span></button>
+      <button type="button" class="hang" style="--hw:27%"><img decoding="async" src="assets/uni/poster-germi.webp" style="aspect-ratio:694/1061" alt="Germicheck poster with a smiling child pointing at her teeth" loading="lazy"><span>Poster</span></button>
+      <button type="button" class="hang" style="--hw:11%"><img decoding="async" src="assets/uni/hanger-s.webp" style="aspect-ratio:270/969" alt="Slim Germicheck hanger that holds six small packs" loading="lazy"><span>Hanger, small</span></button>
+      <button type="button" class="hang" style="--hw:31%"><img decoding="async" src="assets/uni/sticker-germi.webp" style="aspect-ratio:1241/686" alt="Wide Germicheck sticker" loading="lazy"><span>Sticker</span></button>
+    </div>
+    <p class="note" data-r>Scroll a little. They swing. Click one to look closer.</p>
+
+    <div class="rulebook">
+      <button type="button" class="rulebook__page" data-zoom data-r="left"><img decoding="async" src="assets/uni/kit-germi.webp" style="aspect-ratio:1200/1697" alt="One page Pepsodent content toolkit covering logo, colours, fonts and logo placement" loading="lazy"></button>
+      <div class="rulebook__text" data-r="right">
+        <span class="film__no">The rulebook</span>
+        <h3>One page that keeps everyone honest</h3>
+        <p>Lots of people make content for one brand. So the new look was packed into a single page that anyone can follow without a meeting.</p>
+        <ul class="ticks ticks--light">
+          <li>One logo, always top left, never redrawn</li>
+          <li>Red, blue and plenty of clean white</li>
+          <li>Lead with the problem, then the promise</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dissolve" data-from="#0d3a94" data-to="#7c1450" aria-hidden="true"><canvas></canvas></div>
+
+<!-- ================= CHAPTER 2: GUM EXPERT ================= -->
+<section class="chap chap--gum" id="gumexpert" data-orbit="Zn,E" aria-label="Chapter two: Pepsodent Gum Expert launch">
+  <div class="chap__pin">
+    <div class="chap__word" aria-hidden="true">STRONG GUMS</div>
+    <img decoding="async" class="chap__tube" src="assets/uni/tube-gum.webp" style="aspect-ratio:304/1100" alt="Pepsodent Gum Expert tube">
+    <div class="wrap chap__copy">
+      <div class="chap__a"><span class="kicker">Chapter two</span><h2 class="h2">The launch</h2><p>Pepsodent Gum Expert</p></div>
+      <div class="chap__b"><p class="bn" lang="bn">দাঁতের মাড়ি মজবুত করে<br>মাত্র ১ সপ্তাহে*</p><p>A brand new product about the part of the smile nobody talks about. Active Zinc and Vitamin E, developed with dentists.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quest uni uni--pack" id="pack">
+  <div class="layer__bg"></div>
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-r>Meet the pack</span>
+      <h2 class="h2" data-r style="--i:1">Pick it up. Turn it around.</h2>
+      <p class="lede" data-r style="--i:2">Before anyone can want a new product, they have to understand it in one look.</p>
+    </div>
+    <div class="pack" id="packStage" data-r="pop">
+      <div class="pack__box" id="packBox" role="img" aria-label="A 3D Pepsodent Gum Expert carton that you can drag to rotate">
+        <i class="pf pf1"></i><i class="pf pf2"></i><i class="pf pf3"></i><i class="pf pf4"></i><i class="pf pe1"></i><i class="pf pe2"></i>
+      </div>
+      <div class="pack__shadow"></div>
+    </div>
+    <div class="pack__btns" data-r>
+      <button type="button" class="tag" data-face="0">Front</button><button type="button" class="tag" data-face="1">Bangla front</button><button type="button" class="tag" data-face="2">How it works</button><button type="button" class="tag" data-face="3">Ingredients</button>
+    </div>
+
+    <h3 class="h3" data-r>The product set</h3>
+    <p class="sub" data-r>Seven images that sell in order: what it is, what is inside, and what it does.</p>
+    <div class="gallery gallery--sq" data-gallery data-r>
+      <div class="box frame"><div class="frame__view">
+        <img decoding="async" src="assets/uni/set-1.webp" style="aspect-ratio:1000/1000" data-thumb="assets/uni/set-1-s.webp" alt="Gum Expert 140g tube" loading="lazy">
+        <img decoding="async" src="assets/uni/set-2.webp" style="aspect-ratio:1000/1000" data-thumb="assets/uni/set-2-s.webp" alt="Front of the Gum Expert carton" loading="lazy">
+        <img decoding="async" src="assets/uni/set-3.webp" style="aspect-ratio:1000/1000" data-thumb="assets/uni/set-3-s.webp" alt="Ingredients side of the Gum Expert carton" loading="lazy">
+        <img decoding="async" src="assets/uni/set-4.webp" style="aspect-ratio:1000/1000" data-thumb="assets/uni/set-4-s.webp" alt="How to use side of the Gum Expert carton" loading="lazy">
+        <img decoding="async" src="assets/uni/set-5.webp" style="aspect-ratio:1000/1000" data-thumb="assets/uni/set-5-s.webp" alt="Toothbrush between Zinc and Vitamin E hexagons" loading="lazy">
+        <img decoding="async" src="assets/uni/set-6.webp" style="aspect-ratio:1000/1000" data-thumb="assets/uni/set-6-s.webp" alt="Pink serum dropping into a glass dish" loading="lazy">
+        <img decoding="async" src="assets/uni/set-7.webp" style="aspect-ratio:1000/1000" data-thumb="assets/uni/set-7-s.webp" alt="A tooth held by healthy gums inside a hexagon" loading="lazy">
+        <div class="frame__cap"></div>
+      </div></div>
+      <div class="thumbs"></div>
+    </div>
+
+    <div class="rulebook rulebook--gum">
+      <div class="rulebook__pair" data-r="left">
+        <button type="button" class="rulebook__page" data-zoom><img decoding="async" src="assets/uni/kit-gum.webp" style="aspect-ratio:1200/1697" alt="One page Gum Expert content creation toolkit" loading="lazy"></button>
+        <button type="button" class="rulebook__page rulebook__page--2" data-zoom><img decoding="async" src="assets/uni/poster-gum.webp" style="aspect-ratio:770/1072" alt="Gum Expert poster in Bangla showing gums before and after" loading="lazy"></button>
+      </div>
+      <div class="rulebook__text" data-r="right">
+        <span class="film__no">The rulebook and the poster</span>
+        <h3>Finding a voice for gums</h3>
+        <p>Health claims need care. The toolkit gives creators a clear line: what to say, what never to say, and who needs to hear it most.</p>
+        <div class="saydont">
+          <div><b>Say</b><span>Improves gum health in 1 week*</span><span>Clinically proven</span><span>Developed with dentists</span></div>
+          <div><b>Never say</b><span>Cures gum disease</span><span>Medicated toothpaste</span><span>Replaces the dentist</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dissolve" data-from="#fbeef5" data-to="#1a1122" aria-hidden="true"><canvas></canvas></div>
+
+<section class="quest uni uni--fsu" id="fsu">
+  <div class="layer__bg"></div>
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-r>The floor standing unit</span>
+      <h2 class="h2" data-r style="--i:1">I asked for it to glow</h2>
+      <p class="lede" data-r style="--i:2">A new product needs its own stage. The brief marked every part that should light up. Then it was built.</p>
+    </div>
+    <div class="fsu" id="fsuStage">
+      <figure class="fsu__brief" data-r="left">
+        <div class="box fsu__img"><img decoding="async" src="assets/uni/fsu-brief.webp" style="aspect-ratio:1000/1673" alt="Design of the Gum Expert floor standing unit with dimensions" loading="lazy">
+          <div class="pins" id="fsuPins"></div></div>
+        <figcaption><b>The brief</b><span id="fsuSay">Tap a light to read the note</span></figcaption>
+      </figure>
+      <div class="fsu__mid">
+        <button type="button" class="lever" id="lever" aria-pressed="false" aria-label="Pull the lever to light up the unit"><i class="lever__arm"></i><i class="lever__base"></i></button>
+        <span id="leverSay">Pull the lever</span>
+        <div class="wire" aria-hidden="true"><i></i></div>
+      </div>
+      <figure class="fsu__real" data-r="right">
+        <div class="box fsu__img"><img decoding="async" src="assets/uni/fsu-real.webp" style="aspect-ratio:1300/1343" alt="The finished Gum Expert floor standing unit, lit up in a dark room" loading="lazy"><i class="fsu__glow"></i></div>
+        <figcaption><b>The real thing</b><span>Built, wired and switched on</span></figcaption>
+      </figure>
+    </div>
+    <div class="trio" data-stagger>
+      <div class="box box--pad craft-card lift" data-r><i class="px" data-px="💡" data-px-size="20"></i><h3>Idea</h3><p>Make the tube the hero. It leans out past the frame, so you notice it before you read a word.</p></div>
+      <div class="box box--pad craft-card lift" data-r><i class="px" data-px="📐" data-px-size="20"></i><h3>Plan</h3><p>Hexagons from the pack become shelves. Several size options were drawn before one was built.</p></div>
+      <div class="box box--pad craft-card lift" data-r><i class="px" data-px="🔌" data-px-size="20"></i><h3>Execution</h3><p>Lit logo, lit tube, lit shelf edges, with the light falling where it matters: on the product.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="dissolve" data-from="#1a1122" data-to="#74204f" aria-hidden="true"><canvas></canvas></div>
+
+<section class="quest uni uni--kit" id="dentists">
+  <div class="layer__bg"></div>
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-r>For the dentists</span>
+      <h2 class="h2" data-r style="--i:1">A box worth keeping on the desk</h2>
+      <p class="lede" data-r style="--i:2">A sample gets used once. So the kit was planned around things a dentist would keep.</p>
+    </div>
+    <div class="loot" id="loot">
+      <div class="box loot__img" data-mine="plank"><img decoding="async" src="assets/uni/box.webp" style="aspect-ratio:1500/976" alt="Open octagonal Gum Expert gift box with a wash bag, coat shaped pen stand, clock, tumbler and two toothpastes" loading="lazy"><div class="pins" id="lootPins"></div></div>
+      <div class="loot__slots" id="lootSlots"></div>
+      <p class="loot__say" id="lootSay" aria-live="polite">Pick an item from the box.</p>
+    </div>
+    <div class="duo duo--mid">
+      <div class="box loot__img" data-mine="stone"><img decoding="async" src="assets/uni/penstand.webp" style="aspect-ratio:800/611" alt="3D model of a pen stand shaped like a dentist's coat beside a round clock holder" loading="lazy"></div>
+      <div class="rulebook__text" data-r="right">
+        <span class="film__no">My favourite detail</span>
+        <h3>A pen stand that wears a white coat</h3>
+        <p>Pens go in at the collar. A small clock and a name plate sit beside it. It began as a 3D model, and it says "this was made for you" without a single line of copy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dissolve" data-from="#74204f" data-to="#16304a" aria-hidden="true"><canvas></canvas></div>
+
+<!-- ================= ROLLOUT ================= -->
+<section class="quest uni uni--roll" id="rollout">
+  <div class="layer__bg"></div>
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-r>The rollout</span>
+      <h2 class="h2 bigcount"><b id="hubCount">0</b> hubs. One look.</h2>
+      <p class="lede" data-r>Each block below is one distribution hub. I managed the logistics that sent retail materials for both launches through all of them.</p>
+    </div>
+    <div class="hubs" id="hubs" aria-hidden="true"></div>
+    <div class="trio" data-stagger>
+      <div class="box box--pad craft-card lift" data-r><i class="px" data-px="📱" data-px-size="20"></i><h3>Influencers</h3><p>Campaign ideas for creators, matched to each product and what it had to say.</p></div>
+      <div class="box box--pad craft-card lift" data-r><i class="px" data-px="🦷" data-px-size="20"></i><h3>Dentists</h3><p>Sampling kits coordinated from start to finish, to earn trust from the people patients listen to.</p></div>
+      <div class="box box--pad craft-card lift" data-r><i class="px" data-px="⛺" data-px-size="20"></i><h3>Community</h3><p>A Pepsodent Free Dental Camp at BAF Shaheen, run smoothly on the ground.</p></div>
+    </div>
+
+    <div class="sideq" data-r>
+      <div class="sideq__pics"><button type="button" data-zoom><img decoding="async" src="assets/uni/closeup-1.webp" style="aspect-ratio:800/993" alt="Closeup Lemon Sea Salt tube on a wooden board with lemons and mint" loading="lazy"></button><button type="button" data-zoom><img decoding="async" src="assets/uni/closeup-2.webp" style="aspect-ratio:800/993" alt="Closeup Lemon Sea Salt tube on stone with ice, lemon and mint" loading="lazy"></button></div>
+      <div><span class="film__no">Side quest</span><h3>A little fresh air for Closeup</h3><p>Product showcases for Closeup Lemon Sea Salt. Two worlds you can almost smell.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUEST LOG ================= -->
+<section class="quest uni uni--log" id="log">
+  <div class="layer__bg"></div>
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-r>Quest log</span>
+      <h2 class="h2" data-r style="--i:1">From first thought to last mile</h2>
+    </div>
+    <div class="log">
+      <div class="box box--pad" data-r><h3><i class="px" data-px="💡"></i>Imagined</h3><ul class="ticks" data-ticks><li>Content strategies for both campaigns</li><li>Key brand assets</li><li>Influencer campaigns</li></ul></div>
+      <div class="box box--pad" data-r style="--i:1"><h3><i class="px" data-px="🗺️"></i>Planned</h3><ul class="ticks" data-ticks><li>Agency briefs and creative direction</li><li>The structure of the Gum Expert unit</li><li>Dentist sampling kits</li></ul></div>
+      <div class="box box--pad" data-r style="--i:2"><h3><i class="px" data-px="🚚"></i>Delivered</h3><ul class="ticks" data-ticks><li>National rollouts and trade activations</li><li>Retail materials across 173 hubs</li><li>Free Dental Camp at BAF Shaheen</li></ul></div>
+    </div>
+    <p class="note" data-r>Made with the Pepsodent brand team and our agency partners. Pepsodent, Closeup and Unilever are trademarks of Unilever. *Claims as they appear on pack and campaign material.</p>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="layer layer--base" id="contact" style="--prev:#26262e">
+  <div class="layer__bg"></div>
+  <div class="lantern" style="left:10%;top:140px"></div><div class="lantern" style="right:10%;top:140px"></div>
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-r>Contact</span>
+      <h2 class="h2" data-r style="--i:1">Let's build something</h2>
+      <p class="lede" data-r style="--i:2">Got an idea, a brand or a project that needs a creative push? Pick a door and knock.</p>
+    </div>
+
+    <div class="contact" data-stagger>
+      <div class="box sign lift" data-r>
+        <div class="sign__ico" data-social="mail"></div>
+        <h3>Email</h3>
+        <p><a href="mailto:sifarmahfuz@gmail.com">sifarmahfuz@gmail.com</a></p>
+        <button class="copy-btn" type="button" data-copy="sifarmahfuz@gmail.com">Copy address</button>
+      </div>
+      <a class="box sign" data-r href="https://www.facebook.com/sifarmahfuz" target="_blank" rel="noopener">
+        <div class="sign__ico" data-social="fb"></div>
+        <h3>Facebook</h3>
+        <p>/sifarmahfuz</p>
+        <span class="go">Visit <i>→</i></span>
+      </a>
+      <a class="box sign" data-r href="https://www.instagram.com/sifarmahfuz/" target="_blank" rel="noopener">
+        <div class="sign__ico" data-social="ig"></div>
+        <h3>Instagram</h3>
+        <p>@sifarmahfuz</p>
+        <span class="go">Visit <i>→</i></span>
+      </a>
+      <a class="box sign" data-r href="https://www.linkedin.com/in/sifar-mahfuz-csca%E2%84%A2-a74709247/" target="_blank" rel="noopener">
+        <div class="sign__ico" data-social="li"></div>
+        <h3>LinkedIn</h3>
+        <p>Sifar Mahfuz, CSCA™</p>
+        <span class="go">Visit <i>→</i></span>
+      </a>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <a class="btn btn--sm" href="index.html"><i class="px" data-px="🏝️"></i>Back to the island</a>
+    <p>Built block by block by Sifar Mahfuz.</p>
+    <small>© 2026 Sifar Mahfuz. All rights reserved.</small>
+  </footer>
+</section>
+
+</main>
+
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/home.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/unilever.js"></script>
+</body>
+</html>

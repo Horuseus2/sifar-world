@@ -140,6 +140,7 @@ a.box:hover, .box.lift:hover { transform: translateY(-6px); box-shadow: 0 6px 0 
 .hero + .layer, .hero + .quest { --tex-top: 1; --tex: var(--t-dirt); --blend: 130px; padding-top: 190px; }
 .layer--dirt { --bg: #6d4c3a; --prev: #8a5e41; --tex: var(--t-dirt); }
 .layer--stone { --bg: #566170; --prev: #6d4c3a; --tex: var(--t-stone); }
+.layer--exp { --bg: #4a546c; --prev: #566170; --tex: var(--t-stone); }
 .layer--deep { --bg: #3e4760; --prev: #566170; --tex: var(--t-deep); }
 .layer--gold { --bg: #3b3a5e; --prev: #3e4760; --tex: var(--t-deep); }
 .layer--cave { --bg: #2d2a50; --prev: #3b3a5e; --tex: var(--t-cave); }
@@ -421,6 +422,21 @@ a.box:hover, .box.lift:hover { transform: translateY(-6px); box-shadow: 0 6px 0 
 .skill span { display: block; font-size: 14px; line-height: 1.35; color: var(--ink-soft); margin-top: 2px; }
 
 /* =========================================================
+   EXPERIENCE TEASER
+   ========================================================= */
+.xp { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); overflow: hidden; text-decoration: none; }
+.xp__art { position: relative; min-height: 340px; overflow: hidden; background: linear-gradient(100deg, #0b3fae 0 50%, #a81f6c 50.2%); }
+.xp__art img { position: absolute; top: 50%; height: 118%; width: auto; max-width: none; filter: drop-shadow(0 16px 16px rgba(0, 0, 0, .3)); transition: transform 1s var(--ease); }
+.xp__art img:first-child { left: 13%; transform: translateY(-46%) rotate(-12deg); }
+.xp__art img:last-child { right: 13%; transform: translateY(-54%) rotate(12deg); }
+.xp:hover .xp__art img:first-child { transform: translateY(-50%) rotate(-4deg) scale(1.05); }
+.xp:hover .xp__art img:last-child { transform: translateY(-50%) rotate(4deg) scale(1.05); }
+.xp__body { padding: 44px 42px; align-self: center; }
+.xp h3 { font-family: var(--font-px); font-weight: 400; font-size: 36px; line-height: 1.1; letter-spacing: .02em; margin-bottom: 14px; }
+.xp p { color: var(--ink-soft); }
+@media (max-width: 820px) { .xp { grid-template-columns: minmax(0, 1fr); } .xp__art { min-height: 260px; } .xp__body { padding: 28px 24px 32px; } }
+
+/* =========================================================
    PROJECT + TROPHY TEASERS
    ========================================================= */
 .quests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
@@ -640,6 +656,10 @@ a:hover span.go i { transform: translateX(6px); }
   .thumb { width: 68px; }
   .lists ul { min-height: 150px; }
   .tool { width: 36px; height: 36px; }
+  .nav__links { gap: 0; max-width: calc(100vw - 12px); padding: 4px; }
+  .nav__pill { top: 4px; bottom: 4px; }
+  .nav__links a { font-size: clamp(13px, 3.9vw, 16px); letter-spacing: .02em; padding: 11px clamp(5px, 1.9vw, 9px) 10px; }
+  .nav__links a.on::before { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
