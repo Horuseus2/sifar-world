@@ -430,7 +430,7 @@
     // click + hover sounds
     doc.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a, .btn, .thumb, .tool')) SW.sfx.click(); });
     var lastHover = null;
-    doc.addEventListener('mouseover', function (e) { var t = e.target.closest && e.target.closest('.btn, .nav__links a'); if (t && t !== lastHover) SW.sfx.hover(); lastHover = t; });
+    doc.addEventListener('mouseover', function (e) { var t = e.target.closest && e.target.closest('.btn, .nav__links a'); var ua = navigator.userActivation; if (t && t !== lastHover && (!ua || ua.hasBeenActive)) SW.sfx.hover(); lastHover = t; });
 
     // nav: solid after scrolling, progress line, active link, parallax
     var nav = $('.nav'), prog = $('.progress i'), links = $$('.nav__links a'), pars = $$('[data-par]'), tick = false;

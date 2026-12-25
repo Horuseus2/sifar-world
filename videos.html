@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en" data-time="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos | Sifar Mahfuz</title>
+<meta name="description" content="Short forms and long forms by Sifar Mahfuz: 3D animated stories about chargers, chip bags, face cream jars, headphones and the missing Cryptoqueen.">
+<meta name="theme-color" content="#69bdf0">
+<script>
+  (function () {
+    var r = document.documentElement; r.classList.add('js');
+    var t = null; try { t = JSON.parse(localStorage.getItem('sw-time-of-day')); } catch (e) { }
+    if (!t) { var h = new Date().getHours(); t = (h >= 19 || h < 6) ? 'night' : 'day'; }
+    r.dataset.time = t;
+    try { if (sessionStorage.getItem('sw-wipe')) r.classList.add('from-wipe'); } catch (e) { }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+20&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/videos.css">
+</head>
+<body class="page-videos">
+
+<div id="loader" role="status" aria-label="Loading">
+  <div class="loader__in">
+    <canvas id="loaderIsland" width="80" height="96"></canvas>
+    <div class="loader__pct" id="loaderPct">0%</div>
+    <div class="loader__tip" id="loaderTip">Warming up the projector</div>
+  </div>
+</div>
+<div id="tiles" aria-hidden="true"></div>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="Sifar Mahfuz, home"><span class="brand__block"></span><span>Sifar Mahfuz</span></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="videos.html">Videos</a>
+    <a href="achievements.html">Achievements</a>
+    <a href="unilever.html">Unilever</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav__tools">
+    <button class="tool" id="btnTime" type="button" aria-label="Toggle day and night" data-tip="Day. Click for night"><i class="px" data-px="☀️"></i></button>
+    <button class="tool" id="btnSfx" type="button" aria-label="Toggle sound effects" data-tip="Sound effects on"><i class="px" data-px="🔊"></i></button>
+    <button class="tool" id="btnMusic" type="button" aria-label="Toggle calm music" data-tip="Music off"><i class="px" data-px="🎵"></i></button>
+  </div>
+</header>
+<div id="toasts" aria-live="polite"></div>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero vhero" id="top">
+  <div class="sky" aria-hidden="true">
+    <div class="sky__grad sky__grad--day"></div>
+    <div class="sky__grad sky__grad--night"></div>
+    <div class="stars stars--a"></div><div class="stars stars--b"></div>
+    <div class="orb" data-par="0.35"><i class="orb__sun"></i><i class="orb__moon"></i></div>
+    <div id="clouds"></div>
+    <div class="hills hills--far d" data-par="0.22"></div><div class="hills hills--far n" data-par="0.22"></div>
+    <div class="hills hills--near d" data-par="0.1"></div><div class="hills hills--near n" data-par="0.1"></div>
+  </div>
+  <div class="ground" aria-hidden="true"></div>
+  <div id="sprouts" aria-hidden="true"></div>
+
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <div class="chip" data-r><i></i>3 short forms, 2 long forms</div>
+      <h1 class="title" id="title" aria-label="Videos"><span class="w">VIDEOS</span></h1>
+      <p class="hero__text" data-r style="--i:5"><b>Little 3D stories</b> about everyday things, clever tricks and one very famous disappearance. Grab a seat.</p>
+      <div class="btn-row" data-r style="--i:7">
+        <a class="btn btn--aqua" href="#shorts"><i class="px" data-px="📱"></i>Short forms</a>
+        <a class="btn btn--gold" href="#longs"><i class="px" data-px="🎬"></i>Long forms</a>
+      </div>
+    </div>
+    <div class="island" data-r="pop" style="--i:4">
+      <div class="island__float"><canvas id="cinema" width="208" height="196" aria-label="An open air cinema on a floating island, playing clips from the videos. Click it to change the channel."></canvas></div>
+      <div class="island__hint" id="cinemaHint">Click the screen to change channel</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORMATS ================= -->
+<section class="quest vid vid--guide" id="guide">
+  <div class="layer__bg"></div>
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-r>Two formats</span>
+      <h2 class="h2" data-r style="--i:1">Some are quick. Some take their time.</h2>
+      <p class="lede" data-r style="--i:2">One block is ten seconds of video. Look for the aqua tag on short forms and the gold tag on long forms.</p>
+    </div>
+    <div class="formats">
+      <a class="box fcard fcard--s" href="#shorts" data-r="left">
+        <div class="fcard__art" aria-hidden="true"><i class="shape shape--s"><b></b></i></div>
+        <div class="fcard__body">
+          <span class="fmt fmt--s">Short form</span>
+          <h3>Tall and quick</h3>
+          <p>Vertical, made for a phone. One question, answered in about a minute.</p>
+          <div class="blocks" data-blocks="7"></div>
+          <small>7 blocks: Why iPhones stopped coming with a charger, 1:12</small>
+        </div>
+      </a>
+      <a class="box fcard fcard--l" href="#longs" data-r="right">
+        <div class="fcard__art" aria-hidden="true"><i class="shape shape--l"><b></b></i></div>
+        <div class="fcard__body">
+          <span class="fmt fmt--l">Long form</span>
+          <h3>Wide and deep</h3>
+          <p>Widescreen, made for sitting back. A full story with twists, in eight or nine minutes.</p>
+          <div class="blocks" data-blocks="54"></div>
+          <small>54 blocks: The headphones built to feel expensive, 8:57</small>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+<div class="dissolve" data-from="#2a2747" data-to="#0a1740" aria-hidden="true"><canvas></canvas></div>
+
+<!-- ================= SHORT FORMS ================= -->
+<section class="reel" id="shorts">
+  <div class="reel__pin">
+    <div class="reel__head">
+      <span class="kicker">Short forms</span>
+      <h2 class="h2">Three questions, one minute each</h2>
+    </div>
+    <div class="reel__row" id="reelRow">
+        <article class="short" id="apple" data-film="apple">
+          <button class="short__phone" type="button" data-play="apple" aria-label="Play Why iPhones stopped coming with a charger, short form, 1:12">
+            <span class="short__screen"><img src="assets/vid/apple.webp" width="540" height="960" alt="" decoding="async"></span>
+            <span class="fmt fmt--s">Short form</span><span class="time">1:12</span>
+            <span class="playb" aria-hidden="true"></span>
+          </button>
+          <div class="short__cap"><h3>Why iPhones stopped coming with a charger</h3><p>One small brick leaves the box, and a whole shipping pallet changes. The reasons Apple gave, and what it gained.</p></div>
+        </article>
+        <article class="short" id="chips" data-film="chips">
+          <button class="short__phone" type="button" data-play="chips" aria-label="Play Why your chip bag looks half empty, short form, 1:11">
+            <span class="short__screen"><img src="assets/vid/chips.webp" width="540" height="960" alt="" decoding="async"></span>
+            <span class="fmt fmt--s">Short form</span><span class="time">1:11</span>
+            <span class="playb" aria-hidden="true"></span>
+          </button>
+          <div class="short__cap"><h3>Why your chip bag looks half empty</h3><p>That empty space is mostly nitrogen, and it has a real job. Sometimes it also makes a small portion look big.</p></div>
+        </article>
+        <article class="short" id="creams" data-film="creams">
+          <button class="short__phone" type="button" data-play="creams" aria-label="Play The false bottom in your face cream, short form, 0:51">
+            <span class="short__screen"><img src="assets/vid/creams.webp" width="540" height="960" alt="" decoding="async"></span>
+            <span class="fmt fmt--s">Short form</span><span class="time">0:51</span>
+            <span class="playb" aria-hidden="true"></span>
+          </button>
+          <div class="short__cap"><h3>The false bottom in your face cream</h3><p>A big heavy jar with a tiny cup inside. How the trick works, and the one number that beats it.</p></div>
+        </article>
+    </div>
+    <p class="reel__hint">Swipe for more, tap to play</p>
+  </div>
+</section>
+
+<!-- ================= TURN YOUR PHONE ================= -->
+<section class="turn" id="longs">
+  <div class="turn__pin">
+    <div class="turn__say" aria-live="off">
+      <p>Short forms fit in one hand.</p>
+      <p>Now turn it sideways.</p>
+      <p>Long forms</p>
+    </div>
+    <div class="turn__dev" aria-hidden="true">
+      <img class="turn__s" src="assets/vid/creams.webp" width="540" height="960" alt="" loading="lazy" decoding="async">
+      <div class="turn__l"><img src="assets/vid/cryptoqueen.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LONG FORM 1 ================= -->
+<section class="quest vid feature feature--beats" id="beats">
+  <div class="layer__bg"></div>
+  <div class="wrap">
+    <div class="screen" data-film="beats">
+      <canvas class="screen__glow" width="32" height="18" aria-hidden="true"></canvas>
+      <div class="screen__tilt">
+        <button class="screen__frame" type="button" data-play="beats" aria-label="Play The headphones built to feel expensive, long form, 8:57">
+          <img src="assets/vid/beats.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+          <canvas class="screen__curtain" aria-hidden="true"></canvas>
+          <span class="fmt fmt--l">Long form</span><span class="time">8:57</span>
+          <span class="playb playb--l" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="feature__text">
+      <span class="kicker" data-r>Long form 1 of 2</span>
+      <h2 class="h2" data-r style="--i:1">The headphones built to feel expensive</h2>
+      <p class="lede" data-r style="--i:2">A basement in California, a very one sided contract, a few small pieces of metal and a three billion dollar sale. How Monster helped build Beats, and then lost it.</p>
+      <div class="btn-row center" data-r style="--i:3"><button class="btn btn--gold" type="button" data-play="beats"><i class="px" data-px="▶️"></i>Watch all 8:57</button></div>
+    </div>
+    <h3 class="h3 h3--ch" data-r>Jump into a scene</h3>
+    <div class="strip" data-strip="beats" aria-hidden="true"></div>
+    <div class="chapters">
+        <button class="chapter" type="button" data-play="beats" data-at="0" aria-label="Play from 0:00, Built to feel expensive"><span class="chapter__img"><img src="assets/vid/beats-1.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>0:00</em></span><b>Built to feel expensive</b></button>
+        <button class="chapter" type="button" data-play="beats" data-at="30" aria-label="Play from 0:30, A basement in California"><span class="chapter__img"><img src="assets/vid/beats-2.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>0:30</em></span><b>A basement in California</b></button>
+        <button class="chapter" type="button" data-play="beats" data-at="71" aria-label="Play from 1:11, Fame, but nothing to sell"><span class="chapter__img"><img src="assets/vid/beats-3.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>1:11</em></span><b>Fame, but nothing to sell</b></button>
+        <button class="chapter" type="button" data-play="beats" data-at="148" aria-label="Play from 2:28, The contract"><span class="chapter__img"><img src="assets/vid/beats-4.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>2:28</em></span><b>The contract</b></button>
+        <button class="chapter" type="button" data-play="beats" data-at="238" aria-label="Play from 3:58, Inside a $199 pair"><span class="chapter__img"><img src="assets/vid/beats-5.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>3:58</em></span><b>Inside a $199 pair</b></button>
+        <button class="chapter" type="button" data-play="beats" data-at="279" aria-label="Play from 4:39, The heavy clipboard test"><span class="chapter__img"><img src="assets/vid/beats-6.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>4:39</em></span><b>The heavy clipboard test</b></button>
+        <button class="chapter" type="button" data-play="beats" data-at="326" aria-label="Play from 5:26, Plot twist: a fake pair"><span class="chapter__img"><img src="assets/vid/beats-7.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>5:26</em></span><b>Plot twist: a fake pair</b></button>
+        <button class="chapter" type="button" data-play="beats" data-at="457" aria-label="Play from 7:37, Apple pays $3 billion"><span class="chapter__img"><img src="assets/vid/beats-8.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>7:37</em></span><b>Apple pays $3 billion</b></button>
+    </div>
+  </div>
+</section>
+
+<div class="dissolve" data-from="#0b1538" data-to="#120509" aria-hidden="true"><canvas></canvas></div>
+<!-- ================= LONG FORM 2 ================= -->
+<section class="quest vid feature feature--cryptoqueen" id="cryptoqueen">
+  <div class="layer__bg"></div>
+  <div class="wrap">
+    <div class="screen" data-film="cryptoqueen">
+      <canvas class="screen__glow" width="32" height="18" aria-hidden="true"></canvas>
+      <div class="screen__tilt">
+        <button class="screen__frame" type="button" data-play="cryptoqueen" aria-label="Play The Hunt for the Cryptoqueen, long form, 7:45">
+          <img src="assets/vid/cryptoqueen.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+          <canvas class="screen__curtain" aria-hidden="true"></canvas>
+          <span class="fmt fmt--l">Long form</span><span class="time">7:45</span>
+          <span class="playb playb--l" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="feature__text">
+      <span class="kicker" data-r>Long form 2 of 2</span>
+      <h2 class="h2" data-r style="--i:1">The Hunt for the Cryptoqueen</h2>
+      <p class="lede" data-r style="--i:2">In October 2017 Ruja Ignatova took a cheap flight to Athens and disappeared. Behind her was OneCoin, a fraud worth more than $4 billion. This one follows the money, the trap and the search.</p>
+      <div class="btn-row center" data-r style="--i:3"><button class="btn btn--gold" type="button" data-play="cryptoqueen"><i class="px" data-px="▶️"></i>Watch all 7:45</button></div>
+    </div>
+    <h3 class="h3 h3--ch" data-r>Jump into a scene</h3>
+    <div class="strip" data-strip="cryptoqueen" aria-hidden="true"></div>
+    <div class="chapters">
+        <button class="chapter" type="button" data-play="cryptoqueen" data-at="0" aria-label="Play from 0:00, The flight to Athens"><span class="chapter__img"><img src="assets/vid/cryptoqueen-1.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>0:00</em></span><b>The flight to Athens</b></button>
+        <button class="chapter" type="button" data-play="cryptoqueen" data-at="66" aria-label="Play from 1:06, Who is Ruja Ignatova?"><span class="chapter__img"><img src="assets/vid/cryptoqueen-2.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>1:06</em></span><b>Who is Ruja Ignatova?</b></button>
+        <button class="chapter" type="button" data-play="cryptoqueen" data-at="114" aria-label="Play from 1:54, It starts with a cousin"><span class="chapter__img"><img src="assets/vid/cryptoqueen-3.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>1:54</em></span><b>It starts with a cousin</b></button>
+        <button class="chapter" type="button" data-play="cryptoqueen" data-at="171" aria-label="Play from 2:51, The missing blockchain"><span class="chapter__img"><img src="assets/vid/cryptoqueen-4.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>2:51</em></span><b>The missing blockchain</b></button>
+        <button class="chapter" type="button" data-play="cryptoqueen" data-at="203" aria-label="Play from 3:23, Wembley Arena, 2016"><span class="chapter__img"><img src="assets/vid/cryptoqueen-5.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>3:23</em></span><b>Wembley Arena, 2016</b></button>
+        <button class="chapter" type="button" data-play="cryptoqueen" data-at="272" aria-label="Play from 4:32, The FBI is listening"><span class="chapter__img"><img src="assets/vid/cryptoqueen-6.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>4:32</em></span><b>The FBI is listening</b></button>
+        <button class="chapter" type="button" data-play="cryptoqueen" data-at="365" aria-label="Play from 6:05, Where did she go?"><span class="chapter__img"><img src="assets/vid/cryptoqueen-7.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>6:05</em></span><b>Where did she go?</b></button>
+        <button class="chapter" type="button" data-play="cryptoqueen" data-at="401" aria-label="Play from 6:41, The yacht claim"><span class="chapter__img"><img src="assets/vid/cryptoqueen-8.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><em>6:41</em></span><b>The yacht claim</b></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="layer layer--base" id="contact" style="--prev:#120509">
+  <div class="layer__bg"></div>
+  <div class="lantern" style="left:10%;top:140px"></div><div class="lantern" style="right:10%;top:140px"></div>
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-r>Contact</span>
+      <h2 class="h2" data-r style="--i:1">Got a story to tell?</h2>
+      <p class="lede" data-r style="--i:2">Short or long, tall or wide. Pick a door and knock.</p>
+    </div>
+
+    <div class="contact" data-stagger>
+      <div class="box sign lift" data-r>
+        <div class="sign__ico" data-social="mail"></div>
+        <h3>Email</h3>
+        <p><a href="mailto:sifarmahfuz@gmail.com">sifarmahfuz@gmail.com</a></p>
+        <button class="copy-btn" type="button" data-copy="sifarmahfuz@gmail.com">Copy address</button>
+      </div>
+      <a class="box sign" data-r href="https://www.facebook.com/sifarmahfuz" target="_blank" rel="noopener">
+        <div class="sign__ico" data-social="fb"></div>
+        <h3>Facebook</h3>
+        <p>/sifarmahfuz</p>
+        <span class="go">Visit <i>→</i></span>
+      </a>
+      <a class="box sign" data-r href="https://www.instagram.com/sifarmahfuz/" target="_blank" rel="noopener">
+        <div class="sign__ico" data-social="ig"></div>
+        <h3>Instagram</h3>
+        <p>@sifarmahfuz</p>
+        <span class="go">Visit <i>→</i></span>
+      </a>
+      <a class="box sign" data-r href="https://www.linkedin.com/in/sifar-mahfuz-csca%E2%84%A2-a74709247/" target="_blank" rel="noopener">
+        <div class="sign__ico" data-social="li"></div>
+        <h3>LinkedIn</h3>
+        <p>Sifar Mahfuz, CSCA™</p>
+        <span class="go">Visit <i>→</i></span>
+      </a>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <a class="btn btn--sm" href="index.html"><i class="px" data-px="🏝️"></i>Back to the island</a>
+    <p>Built block by block by Sifar Mahfuz.</p>
+    <small>© 2026 Sifar Mahfuz. All rights reserved.</small>
+  </footer>
+</section>
+
+</main>
+
+<div id="theatre" role="dialog" aria-modal="true" aria-labelledby="thTitle" aria-hidden="true" data-lenis-prevent>
+  <div class="th__in">
+    <div class="th__top">
+      <span class="fmt" id="thFmt"></span><b id="thTitle"></b>
+      <button class="th__x" id="thClose" type="button" aria-label="Close video">✕</button>
+    </div>
+    <div class="th__stage" id="thStage"></div>
+    <div class="th__bar">
+      <button class="btn btn--sm" id="thPrev" type="button">Previous</button>
+      <div class="th__chaps" id="thChaps"></div>
+      <button class="btn btn--sm" id="thNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/home.js"></script>
+<script src="js/videos.js"></script>
+</body>
+</html>
